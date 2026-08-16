@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#4f46e5">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="專為行動裝置設計的簡約質感待辦事項清單">
+  <title>極簡行動待辦清單 | To-Do List</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="background-decor">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <main class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="date-badge" id="currentDate">2026年8月16日 星期日</div>
+      <h1 class="app-title">我的待辦清單</h1>
+      <div class="progress-bar-container">
+        <div class="progress-info">
+          <span class="progress-label">完成進度</span>
+          <span class="progress-count" id="progressCount">0 / 0</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Task Input Section -->
+    <section class="input-card">
+      <div class="input-wrapper">
+        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <input 
+          type="text" 
+          id="taskInput" 
+          placeholder="輸入想完成的任務..." 
+          autocomplete="off" 
+          maxlength="100"
+          aria-label="任務內容"
+        />
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="button-group">
+        <button id="addTaskBtn" class="btn btn-primary" type="button" aria-label="新增任務">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>新增任務</span>
+        </button>
+
+        <button id="clearTaskBtn" class="btn btn-danger" type="button" aria-label="清除任務">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+          <span>清除任務</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Filter Tabs (Optional convenience on mobile) -->
+    <nav class="filter-tabs" aria-label="篩選任務">
+      <button class="tab-btn active" data-filter="all">全部 (<span id="countAll">0</span>)</button>
+      <button class="tab-btn" data-filter="pending">進行中 (<span id="countPending">0</span>)</button>
+      <button class="tab-btn" data-filter="completed">已完成 (<span id="countCompleted">0</span>)</button>
+    </nav>
+
+    <!-- Task List Area -->
+    <section class="list-section" aria-label="待辦事項清單">
+      <ul class="task-list" id="taskList">
+        <!-- Tasks will be rendered dynamically -->
+      </ul>
+
+      <!-- Empty State View -->
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon-wrap">
+          <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+        </div>
+        <p class="empty-title">目前沒有任何任務</p>
+        <p class="empty-desc">在上方輸入框輸入任務並點擊「新增任務」開始規劃！</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clear Confirmation Dialog Modal -->
+  <div class="modal-backdrop" id="clearModal" aria-hidden="true" role="dialog">
+    <div class="modal-card">
+      <div class="modal-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+      </div>
+      <h3 class="modal-title">清除任務選項</h3>
+      <p class="modal-text">請選擇要清除已完成的任務，或是全部清空？</p>
+      
+      <div class="modal-actions">
+        <button id="clearCompletedBtn" class="modal-btn modal-btn-secondary">清除已完成</button>
+        <button id="clearAllBtn" class="modal-btn modal-btn-danger">清空所有任務</button>
+        <button id="cancelModalBtn" class="modal-btn modal-btn-cancel">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
